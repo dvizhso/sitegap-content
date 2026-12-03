@@ -1,0 +1,14 @@
+{
+  "name": "sitegap-content",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SiteGap Content — freemium database with Stripe payments",
+  "scripts": {
+    "dev": "netlify dev",
+    "prerender": "node scripts/prerender.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4"
+  }
+}
