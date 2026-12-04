@@ -26,9 +26,11 @@ export async function handler(event) {
   const offset = Math.max(0, Number(url.searchParams.get('offset')) || 0);
 
   const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // Supabase теперь выдаёт secret key вида sb_secret_...;
+  // старый service_role тоже продолжает работать.
+  const serviceKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!supabaseUrl || !serviceKey) {
-    return respond(500, { error: 'SUPABASE_URL або SUPABASE_SERVICE_ROLE_KEY не задано.' });
+    return respond(500, { error: 'SUPABASE_URL або SUPABASE_SECRET_KEY не задано.' });
   }
 
   const supabase = createClient(supabaseUrl, serviceKey, {
