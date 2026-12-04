@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вхід — SiteGap Content</title>
+  <meta name="description" content="Вхід або реєстрація в SiteGap Content.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-icon" aria-hidden="true">🔍</span>
+        <span>SiteGap <span style="color:var(--muted);font-weight:600;">Content</span></span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Каталог</a>
+        <a href="pricing.html">Тарифи</a>
+        <a href="auth.html">Вхід</a>
+      </nav>
+      <a class="btn" href="index.html">На головну</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding:70px 0 80px;max-width:480px;">
+    <div style="text-align:center;margin-bottom:26px;">
+      <span class="eyebrow">🔐 Особистий кабінет</span>
+      <h1 style="margin:0;font-size:32px;letter-spacing:-.035em;">Вхід до SiteGap</h1>
+    </div>
+
+    <div class="card" id="authCard">
+      <div class="stats-text">Завантаження…</div>
+    </div>
+
+    <button class="btn btn-outline" id="logoutBtn" type="button" style="width:100%;margin-top:14px;display:none;">Вийти з акаунта</button>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-icon" aria-hidden="true">🔍</span>
+        <span>SiteGap</span>
+      </a>
+      <span class="copyright">© 2026 SiteGap</span>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+</body>
+</html>
