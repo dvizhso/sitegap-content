@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SiteGap Content — база лідів</title>
+  <meta name="description" content="База лідів SiteGap: безкоштовні записі демо та повний доступ для передплатників.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="SiteGap Content — на головну">
+        <span class="logo-icon" aria-hidden="true">🔍</span>
+        <span>SiteGap <span style="color:var(--muted);font-weight:600;">Content</span></span>
+      </a>
+      <nav class="nav" aria-label="Навігація">
+        <a href="index.html">Каталог</a>
+        <a href="pricing.html">Тарифи</a>
+        <a href="auth.html">Вхід</a>
+      </nav>
+      <a class="btn" href="pricing.html">Отримати доступ</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">🗂 База лідів · демо-режим</span>
+        <h1>Знайди бізнеси, яким потрібен сайт</h1>
+        <p>Перші записи доступні безкоштовно. Повна база — після разової оплати або підписки.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="filters">
+        <label class="field">
+          <span>Пошук</span>
+          <input type="text" id="searchInput" placeholder="Назва або ніша…" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Категорія</span>
+          <select id="categorySelect">
+            <option value="">Усі</option>
+          </select>
+        </label>
+        <button class="btn" id="resetBtn" type="button">Скинути</button>
+      </div>
+
+      <div class="stats">
+        <div class="stats-text" id="statsText">Завантаження каталогу…</div>
+        <a class="btn btn-outline btn-sm" href="pricing.html">Відкрити повну базу →</a>
+      </div>
+
+      <div class="loader" id="loader" hidden>Завантажуємо записи…</div>
+      <div class="error-box" id="errorBox" hidden></div>
+
+      <div class="grid" id="cardsGrid">
+        <div class="empty">Завантаження…</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-icon" aria-hidden="true">🔍</span>
+        <span>SiteGap</span>
+      </a>
+      <nav class="footer-links">
+        <a href="index.html">Каталог</a>
+        <a href="pricing.html">Тарифи</a>
+        <a href="auth.html">Вхід</a>
+      </nav>
+      <span class="copyright">© 2026 SiteGap</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
