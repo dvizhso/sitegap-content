@@ -1,4 +1,6 @@
-import { createClient } from '@supabase/supabase-js';
+// Серверная функция каталога SiteGap Content.
+// Использует прямой REST-запрос к Supabase PostgREST — без npm-зависимостей
+// и без требования Node 22 (нет Realtime/WebSocket).
 
 const HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -25,37 +27,44 @@ export async function handler(event) {
   const limit = Math.max(1, Math.min(100, Number(url.searchParams.get('limit')) || 20));
   const offset = Math.max(0, Number(url.searchParams.get('offset')) || 0);
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  // Supabase теперь выдаёт secret key вида sb_secret_...;
-  // старый service_role тоже продолжает работать.
-  const serviceKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !serviceKey) {
-    return respond(500, { error: 'SUPABASE_URL або SUPABASE_SECRET_KEY не задано.' });
+  const supabaseUrl = String(process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+  const key = String(
+    process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || ''
+  ).trim();
+
+  if (!supabaseUrl || !key) {
+    return respond(500, { error: 'SUPABASE_URL або SUPABASE_SECRET_KEY не задано в Netlify Environment.' });
   }
 
-  const supabase = createClient(supabaseUrl, serviceKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
+  const params = new URLSearchParams({
+    select: 'id,slug,title,excerpt,content,category,is_free,sort',
+    order: 'sort.asc,id.asc',
+    limit: '1000',
   });
+  if (q) params.set('title', 'ilike.*' + q + '*');
+  if (category) params.set('category', 'eq.' + category);
 
-  let query = supabase
-    .from('records')
-    .select('id, slug, title, excerpt, content, category, is_free, sort')
-    .order('sort', { ascending: true })
-    .order('id', { ascending: true })
-    .limit(1000);
-
-  if (q) query = query.ilike('title', '%' + q + '%');
-  if (category) query = query.eq('category', category);
-
-  const { data, error } = await query;
-
-  if (error) {
-    return respond(502, { error: 'Supabase: ' + error.message });
+  let rows;
+  try {
+    const res = await fetch(supabaseUrl + '/rest/v1/records?' + params.toString(), {
+      headers: {
+        apikey: key,
+        Authorization: 'Bearer ' + key,
+        Accept: 'application/json',
+      },
+    });
+    const text = await res.text();
+    if (!res.ok) {
+      return respond(502, { error: 'Supabase REST HTTP ' + res.status + ': ' + text.slice(0, 200) });
+    }
+    rows = JSON.parse(text);
+  } catch (error) {
+    return respond(502, { error: 'Supabase запит: ' + String(error && error.message || error) });
   }
 
   const freeFirst = Math.max(0, Number(process.env.FREE_FIRST_N || 20));
 
-  const items = (data || []).map(function (row, index) {
+  const items = (Array.isArray(rows) ? rows : []).map(function (row, index) {
     const base = {
       id: row.id,
       slug: row.slug,
@@ -74,8 +83,8 @@ export async function handler(event) {
       });
     }
 
-    // Платная запись: наружу только заголовок и короткий тизер.
-    // Поле content НЕ попадает в ответ — проверка доступа на сервере.
+    // Платная запись: только заголовок и короткий тизер.
+    // content НЕ уходит в ответе — доступ проверяется на сервере.
     return Object.assign(base, {
       locked: true,
       excerpt: String(row.excerpt || '').slice(0, 180),
